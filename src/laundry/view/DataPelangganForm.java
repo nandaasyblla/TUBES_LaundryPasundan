@@ -1,3 +1,4 @@
+
 package laundry.view;
 
 import java.awt.BorderLayout;
@@ -17,13 +18,25 @@ public class DataPelangganForm extends JDialog {
         add(new JScrollPane(tabel), BorderLayout.CENTER);
         setSize(700, 350);
         setLocationRelativeTo(induk);
+        pasangPencarian();
         muat("");
     }
 
     private void muat(String kunci) {
         Tugas.jalankan(this, () -> dao.daftar(kunci), (List<Object[]> data) -> {
             model.setRowCount(0);
-            for (Object[] b : data) model.addRow(b);
+            for (Object[] b : data)
+                model.addRow(b);
         });
+    }
+
+    private void pasangPencarian() {
+        JTextField txtCari = new JTextField(20);
+        JButton btnCari = new JButton("Cari");
+        btnCari.addActionListener(e -> muat(txtCari.getText().trim()));
+        JPanel atas = new JPanel();
+        atas.add(txtCari);
+        atas.add(btnCari);
+        add(atas, BorderLayout.NORTH);
     }
 }
