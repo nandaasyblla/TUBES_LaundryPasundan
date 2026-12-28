@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/laundry_pasundan
+db.user=root
+db.password=
