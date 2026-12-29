@@ -38,6 +38,8 @@ public class PenerimaanForm extends JDialog {
         add(p);
         setSize(460, 330);
         setLocationRelativeTo(induk);
+        pasangHitung();
+        btnSimpan.addActionListener(e -> simpan());
         muatPilihan();
     }
 
