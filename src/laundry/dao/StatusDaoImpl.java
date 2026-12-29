@@ -41,4 +41,34 @@ public class StatusDaoImpl implements StatusDao {
         }
         return hasil;
     }
+        @Override
+    public void majukan(int idTransaksi, StatusCucian dari, int idAdmin) throws SQLException {
+        StatusCucian ke = dari.berikutnya();
+        if (ke == null) throw new IllegalStateException("Cucian sudah diambil.");
+        try (Connection c = Koneksi.buka()) {
+            c.setAutoCommit(false);
+            try (PreparedStatement ubah = c.prepareStatement(
+                    "UPDATE transaksi SET status = ?, "
+                    + "tgl_ambil = IF(? = 'DIAMBIL', NOW(), NULL) "
+                    + "WHERE id_transaksi = ? AND status = ? AND dibayar >= total");
+                    PreparedStatement catat = c.prepareStatement(
+                    "INSERT INTO riwayat_status (id_transaksi, status, id_admin) VALUES (?,?,?)")) {
+                ubah.setString(1, ke.name());
+                ubah.setString(2, ke.name());
+                ubah.setInt(3, idTransaksi);
+                ubah.setString(4, dari.name());
+                if (ubah.executeUpdate() != 1) {
+                    throw new IllegalStateException("Status sudah berubah. Muat ulang data.");
+                }
+                catat.setInt(1, idTransaksi);
+                catat.setString(2, ke.name());
+                catat.setInt(3, idAdmin);
+                catat.executeUpdate();
+                c.commit();
+            } catch (SQLException | RuntimeException e) {
+                c.rollback();
+                throw e;
+            }
+        }
+    }
 }
