@@ -1,5 +1,6 @@
 package laundry.dao;
 
+fitur/login
 import java.security.SecureRandom;
 import java.sql.*;
 import java.util.List;
@@ -60,3 +61,41 @@ public class PelangganDaoImpl implements PelangganDao {
         throw new UnsupportedOperationException("Unimplemented method 'daftar'");
     }
 }
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import laundry.util.Koneksi;
+
+public class PelangganDaoImpl implements PelangganDao {
+
+    @Override
+    public List<Object[]> daftar(String kunci) throws SQLException {
+        String sql = "SELECT id_pelanggan, nama, no_telp, alamat FROM pelanggan "
+                + "WHERE nama LIKE ? OR no_telp LIKE ? ORDER BY nama";
+        List<Object[]> hasil = new ArrayList<>();
+
+        try (Connection c = Koneksi.buka();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+
+            ps.setString(1, "%" + kunci + "%");
+            ps.setString(2, "%" + kunci + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    hasil.add(new Object[]{
+                        rs.getInt(1),
+                        rs.getString(2),
+                        rs.getString(3),
+                        rs.getString(4)
+                    });
+                }
+            }
+        }
+
+        return hasil;
+    }
+}
+main
