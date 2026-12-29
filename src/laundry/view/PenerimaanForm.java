@@ -81,5 +81,32 @@ private void hitung() {
     } catch (IllegalArgumentException e) {
         lblKembali.setText("-");
     }
+    }
+
+ private void simpan() {
+    int p = cbPelanggan.getSelectedIndex();
+    int l = cbLayanan.getSelectedIndex();
+    if (p < 0 || l < 0) {
+        JOptionPane.showMessageDialog(this, "Pilih pelanggan dan layanan.");
+        return;
+    }
+    try {
+        BigDecimal berat = new BigDecimal(txtBerat.getText().trim().replace(',', '.'));
+        BigDecimal bayar = new BigDecimal(txtBayar.getText().trim());
+        Transaksi t = new Transaksi(NomorNota.baru(), idPelanggan.get(p),
+                admin.getId(), daftarLayanan.get(l), berat, bayar);
+        btnSimpan.setEnabled(false);
+        Tugas.jalankan(this, () -> {
+            dao.simpan(t);
+            return t;
+        }, hasil -> {
+            JOptionPane.showMessageDialog(this, "Tersimpan. Nota: " + hasil.getNoNota());
+            dispose();
+        });
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Berat dan uang bayar harus angka.");
+    } catch (IllegalArgumentException e) {
+        JOptionPane.showMessageDialog(this, e.getMessage());
+    }
 }
 }
