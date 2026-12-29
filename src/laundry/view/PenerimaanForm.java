@@ -57,4 +57,29 @@ public class PenerimaanForm extends JDialog {
             }
         });
     }
+    
+    private void pasangHitung() {
+    DocumentListener pantau = new DocumentListener() {
+        public void insertUpdate(DocumentEvent e) { hitung(); }
+        public void removeUpdate(DocumentEvent e) { hitung(); }
+        public void changedUpdate(DocumentEvent e) { hitung(); }
+    };
+    txtBerat.getDocument().addDocumentListener(pantau);
+    txtBayar.getDocument().addDocumentListener(pantau);
+    cbLayanan.addActionListener(e -> hitung());
+}
+
+private void hitung() {
+    int i = cbLayanan.getSelectedIndex();
+    if (i < 0 || i >= daftarLayanan.size()) return;
+    try {
+        BigDecimal berat = new BigDecimal(txtBerat.getText().trim().replace(',', '.'));
+        BigDecimal total = daftarLayanan.get(i).hitungBiaya(berat);
+        lblTotal.setText("Rp" + total.toPlainString());
+        BigDecimal sisa = new BigDecimal(txtBayar.getText().trim()).subtract(total);
+        lblKembali.setText(sisa.signum() < 0 ? "Uang kurang" : "Rp" + sisa.toPlainString());
+    } catch (IllegalArgumentException e) {
+        lblKembali.setText("-");
+    }
+}
 }
