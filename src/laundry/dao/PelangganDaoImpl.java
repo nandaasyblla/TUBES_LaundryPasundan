@@ -1,8 +1,8 @@
 package laundry.dao;
 
-fitur/login
 import java.security.SecureRandom;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 import laundry.model.*;
@@ -57,22 +57,6 @@ public class PelangganDaoImpl implements PelangganDao {
 
     @Override
     public List<Object[]> daftar(String kunci) throws SQLException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'daftar'");
-    }
-}
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import laundry.util.Koneksi;
-
-public class PelangganDaoImpl implements PelangganDao {
-
-    @Override
-    public List<Object[]> daftar(String kunci) throws SQLException {
         String sql = "SELECT id_pelanggan, nama, no_telp, alamat FROM pelanggan "
                 + "WHERE nama LIKE ? OR no_telp LIKE ? ORDER BY nama";
         List<Object[]> hasil = new ArrayList<>();
@@ -98,4 +82,3 @@ public class PelangganDaoImpl implements PelangganDao {
         return hasil;
     }
 }
-main
