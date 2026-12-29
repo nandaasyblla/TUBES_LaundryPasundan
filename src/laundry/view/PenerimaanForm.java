@@ -93,6 +93,10 @@ private void hitung() {
     try {
         BigDecimal berat = new BigDecimal(txtBerat.getText().trim().replace(',', '.'));
         BigDecimal bayar = new BigDecimal(txtBayar.getText().trim());
+
+        if (berat.scale() > 2 || berat.compareTo(new BigDecimal("100")) > 0) {
+    throw new IllegalArgumentException("Berat maksimal 100 kg dengan 2 angka desimal.");
+}
         Transaksi t = new Transaksi(NomorNota.baru(), idPelanggan.get(p),
                 admin.getId(), daftarLayanan.get(l), berat, bayar);
         btnSimpan.setEnabled(false);
