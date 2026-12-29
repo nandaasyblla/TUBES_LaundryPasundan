@@ -105,14 +105,34 @@ private void hitung() {
         Tugas.jalankan(this, () -> {
             dao.simpan(t);
             return t;
-        }, hasil -> {
-            JOptionPane.showMessageDialog(this, "Tersimpan. Nota: " + hasil.getNoNota());
-            dispose();
-        });
+                    }, hasil -> {
+                cetakNota(hasil);
+                dispose();
+            });
     } catch (NumberFormatException e) {
         JOptionPane.showMessageDialog(this, "Berat dan uang bayar harus angka.");
     } catch (IllegalArgumentException e) {
         JOptionPane.showMessageDialog(this, e.getMessage());
     }
 }
+
+private void cetakNota(Transaksi t) {
+        JTextArea nota = new JTextArea("LAUNDRY PASUNDAN\nNota: " + t.getNoNota()
+                + "\nPelanggan: " + cbPelanggan.getSelectedItem()
+                + "\nLayanan: " + t.getLayanan().getNama()
+                + "\nBerat: " + t.getBerat() + " kg"
+                + "\nTotal: Rp" + t.getTotal().toPlainString()
+                + "\nDibayar: Rp" + t.getDibayar().toPlainString()
+                + "\nKembali: Rp" + t.getKembalian().toPlainString() + "\nLUNAS");
+        nota.setEditable(false);
+        Object[] pilihan = {"Cetak", "Tutup"};
+        if (JOptionPane.showOptionDialog(this, nota, "Nota", JOptionPane.DEFAULT_OPTION,
+                JOptionPane.PLAIN_MESSAGE, null, pilihan, pilihan[0]) == 0) {
+            try {
+                nota.print();
+            } catch (java.awt.print.PrinterException e) {
+                JOptionPane.showMessageDialog(this, "Gagal mencetak.");
+            }
+        }
+    }
 }
