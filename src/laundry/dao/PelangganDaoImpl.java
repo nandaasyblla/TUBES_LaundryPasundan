@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 import laundry.model.Pelanggan;
@@ -48,7 +49,11 @@ public class PelangganDaoImpl implements PelangganDao {
             ps.setString(2, p.getNoTelp());
             ps.setString(3, p.getAlamat());
             ps.setInt(4, id);
-            ps.executeUpdate();
+            try {
+                ps.executeUpdate();
+            } catch (SQLIntegrityConstraintViolationException e) {
+                throw new IllegalStateException("Nomor telepon sudah dipakai pelanggan lain.");
+            }
         }
     }
 }
