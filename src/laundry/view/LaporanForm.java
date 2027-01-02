@@ -35,6 +35,7 @@ public class LaporanForm extends JDialog {
         add(new JScrollPane(tabel), BorderLayout.CENTER);
         add(bawah, BorderLayout.SOUTH);
         setSize(750, 400);
+        pasangCetak();
         setLocationRelativeTo(induk);
     }
 
@@ -60,5 +61,18 @@ public class LaporanForm extends JDialog {
         } catch (DateTimeParseException e) {
             JOptionPane.showMessageDialog(this, "Format tanggal: 2027-01-31");
         }
+    }
+        private void pasangCetak() {
+        JButton btn = new JButton("Cetak");
+        btn.addActionListener(e -> {
+            try {
+                tabel.print(JTable.PrintMode.FIT_WIDTH,
+                        new java.text.MessageFormat("Laporan Pendapatan " + periode),
+                        new java.text.MessageFormat(lblTotal.getText()));
+            } catch (java.awt.print.PrinterException ex) {
+                JOptionPane.showMessageDialog(this, "Gagal mencetak.");
+            }
+        });
+        bawah.add(btn);
     }
 }
