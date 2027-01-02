@@ -1,4 +1,4 @@
-# Hasil Uji Modul Status Cucian dan Laporan (Lestaris)
+# Hasil Uji Modul Status Cucian dan Laporan (Lestari)
 
 **Tanggal uji:** 29 Desember 2026 dan 2 Januari 2027  
 **Penguji:** Lestari
