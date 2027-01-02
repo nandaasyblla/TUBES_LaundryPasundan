@@ -11,8 +11,6 @@ import laundry.model.Pelanggan;
 import laundry.util.Koneksi;
 import java.security.SecureRandom;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
 import laundry.model.*;
 import laundry.util.*;
 

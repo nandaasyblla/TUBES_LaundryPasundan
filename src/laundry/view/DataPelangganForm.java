@@ -5,6 +5,7 @@ import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import laundry.dao.*;
+import laundry.model.Pelanggan;
 
 public class DataPelangganForm extends JDialog {
     private final DefaultTableModel model = Tugas.tabel("ID", "Nama", "Telepon", "Alamat");
