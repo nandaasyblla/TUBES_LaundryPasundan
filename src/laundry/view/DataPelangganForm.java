@@ -1,4 +1,3 @@
-
 package laundry.view;
 
 import java.awt.BorderLayout;
@@ -18,6 +17,7 @@ public class DataPelangganForm extends JDialog {
         setSize(700, 350);
         setLocationRelativeTo(induk);
         pasangPencarian();
+        pasangUbah();
         muat("");
     }
 
@@ -37,5 +37,37 @@ public class DataPelangganForm extends JDialog {
         atas.add(txtCari);
         atas.add(btnCari);
         add(atas, BorderLayout.NORTH);
+    }
+
+    private void pasangUbah() {
+        JButton btnUbah = new JButton("Ubah");
+        btnUbah.addActionListener(e -> {
+            int i = tabel.getSelectedRow();
+            if (i < 0)
+                return;
+
+            int id = (int) model.getValueAt(i, 0);
+            JTextField nama = new JTextField((String) model.getValueAt(i, 1));
+            JTextField telp = new JTextField((String) model.getValueAt(i, 2));
+            JTextField alamat = new JTextField((String) model.getValueAt(i, 3));
+
+            Object[] isi = { "Nama", nama, "Telepon", telp, "Alamat", alamat };
+
+            if (JOptionPane.showConfirmDialog(this, isi, "Ubah Pelanggan",
+                    JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION)
+                return;
+
+            try {
+                Pelanggan p = new Pelanggan(nama.getText(), telp.getText(), alamat.getText());
+                Tugas.jalankan(this, () -> {
+                    dao.ubah(id, p);
+                    return null;
+                }, x -> muat(""));
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage());
+            }
+        });
+
+        add(btnUbah, BorderLayout.SOUTH);
     }
 }
